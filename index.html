@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leitor de HQ</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#111111" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111;
+      color: #f3f3f3;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(17, 17, 17, 0.95);
+      border-bottom: 1px solid #262626;
+    }
+    header h1 { font-size: 16px; margin: 0; flex: 1; }
+    button {
+      background: #242424;
+      color: #fff;
+      border: 1px solid #3a3a3a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #323232; }
+
+    /* Estante */
+    #shelf {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      padding: 16px;
+    }
+    .card {
+      background: #1b1b1b;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: #0d0d0d;
+    }
+    .card-body { padding: 10px; }
+    .card-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .bar {
+      height: 6px;
+      background: #2f2f2f;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar > div {
+      height: 100%;
+      background: #4ea8de;
+    }
+    .meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #b5b5b5;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Leitor */
+    #reader {
+      display: none;
+      min-height: calc(100vh - 58px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      position: relative;
+      user-select: none;
+    }
+    #reader.active { display: flex; }
+    .pages-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1400px;
+    }
+    .pages-wrap img {
+      max-height: 85vh;
+      max-width: 100%;
+      object-fit: contain;
+      background: #000;
+    }
+    .pages-wrap.spread img { max-width: 49%; }
+    .reader-footer {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header id="topbar">
+    <button id="btnBack" style="display:none">Estante</button>
+    <h1 id="title">Estante de HQs</h1>
+    <button id="btnSpread" style="display:none">Dupla: Off</button>
+    <button id="btnFull" style="display:none">Tela cheia</button>
+  </header>
+
+  <main id="shelf"></main>
+
+  <section id="reader">
+    <div id="pagesWrap" class="pages-wrap">
+      <img id="pageLeft" alt="Página" />
+      <img id="pageRight" alt="" style="display:none" />
+    </div>
+    <div class="reader-footer">
+      <button id="btnPrev">Anterior</button>
+      <span id="pageIndicator">1 / 1</span>
+      <button id="btnNext">Próxima</button>
+    </div>
+  </section>
+
+  <script>
+    const shelfEl = document.getElementById("shelf");
+    const readerEl = document.getElementById("reader");
+    const pagesWrapEl = document.getElementById("pagesWrap");
+    const pageLeftEl = document.getElementById("pageLeft");
+    const pageRightEl = document.getElementById("pageRight");
+    const pageIndicatorEl = document.getElementById("pageIndicator");
+    const titleEl = document.getElementById("title");
+    const btnBack = document.getElementById("btnBack");
+    const btnSpread = document.getElementById("btnSpread");
+    const btnFull = document.getElementById("btnFull");
+
+    let currentComic = null;
+    let currentPage = 1;
+    let spreadMode = false;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    function normalizeUrl(url) {
+      return url.startsWith("/") ? `.${url}` : url;
+    }
+
+    function getSavedPage(comicId, totalPages) {
+      const saved = parseInt(localStorage.getItem(`hq_prog_${comicId}`) || "1", 10);
+      if (Number.isNaN(saved)) return 1;
+      return Math.max(1, Math.min(saved, totalPages));
+    }
+
+    async function loadShelf() {
+      currentComic = null;
+      readerEl.classList.remove("active");
+      shelfEl.style.display = "grid";
+      titleEl.textContent = "Estante de HQs";
+      btnBack.style.display = "none";
+      btnSpread.style.display = "none";
+      btnFull.style.display = "none";
+
+      const res = await fetch("./library/catalog.json");
+      const comics = await res.json();
+      shelfEl.innerHTML = "";
+
+      for (const c of comics) {
+        const page = getSavedPage(c.id, c.pages);
+        const pct = Math.round((page / Math.max(c.pages, 1)) * 100);
+        const completed = page >= c.pages && c.pages > 0;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${normalizeUrl(c.cover)}" alt="${c.title}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-title">${c.title}</div>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+            <div class="meta">
+              <span>${completed ? "Concluída" : `${pct}%`}</span>
+              <span>${page}/${c.pages}</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => openComic(c.id, page));
+        shelfEl.appendChild(card);
+      }
+    }
+
+    async function openComic(comicId, startPage = 1) {
+      const res = await fetch(`./library/${comicId}/manifest.json`);
+      currentComic = await res.json();
+      currentPage = Math.max(1, Math.min(startPage, currentComic.pages));
+
+      shelfEl.style.display = "none";
+      readerEl.classList.add("active");
+      titleEl.textContent = currentComic.title;
+      btnBack.style.display = "inline-block";
+      btnSpread.style.display = "inline-block";
+      btnFull.style.display = "inline-block";
+
+      renderPage();
+    }
+
+    function prefetch(pageNum) {
+      if (!currentComic) return;
+      for (let p = pageNum + 1; p <= Math.min(currentComic.pages, pageNum + 3); p++) {
+        const img = new Image();
+        img.src = normalizeUrl(currentComic.page_urls[p - 1]);
+      }
+    }
+
+    function saveProgress() {
+      if (!currentComic) return;
+      localStorage.setItem(`hq_prog_${currentComic.id}`, String(currentPage));
+    }
+
+    function renderPage() {
+      if (!currentComic) return;
+      const urls = currentComic.page_urls;
+      const useSpread = spreadMode && window.innerWidth > 900;
+
+      pagesWrapEl.classList.toggle("spread", useSpread);
+      pageLeftEl.src = normalizeUrl(urls[currentPage - 1]);
+
+      if (useSpread && currentPage < urls.length) {
+        pageRightEl.style.display = "block";
+        pageRightEl.src = normalizeUrl(urls[currentPage]);
+        pageIndicatorEl.textContent = `${currentPage}-${currentPage + 1} / ${urls.length}`;
+      } else {
+        pageRightEl.style.display = "none";
+        pageIndicatorEl.textContent = `${currentPage} / ${urls.length}`;
+      }
+
+      prefetch(currentPage);
+      saveProgress();
+    }
+
+    function stepPage(delta) {
+      if (!currentComic) return;
+      const useSpread = spreadMode && window.innerWidth > 900 ? 2 : 1;
+      currentPage = Math.max(1, Math.min(currentComic.pages, currentPage + delta * useSpread));
+      renderPage();
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => stepPage(-1));
+    document.getElementById("btnNext").addEventListener("click", () => stepPage(1));
+    btnBack.addEventListener("click", loadShelf);
+
+    btnSpread.addEventListener("click", () => {
+      spreadMode = !spreadMode;
+      btnSpread.textContent = `Dupla: ${spreadMode ? "On" : "Off"}`;
+      renderPage();
+    });
+
+    btnFull.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    pagesWrapEl.addEventListener("click", (e) => {
+      const rect = pagesWrapEl.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (x < rect.width * 0.35) stepPage(-1);
+      else if (x > rect.width * 0.65) stepPage(1);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!currentComic) return;
+      if (e.key === "ArrowRight") stepPage(1);
+      else if (e.key === "ArrowLeft") stepPage(-1);
+      else if (e.key.toLowerCase() === "f") btnFull.click();
+    });
+
+    loadShelf();
+  </script>
+</body>
+</html>
