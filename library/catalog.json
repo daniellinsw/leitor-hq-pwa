@@ -1,10 +1,24 @@
 [
   {
+    "id": "drv-1B5khPZCLjzY",
+    "title": "S.H.I.E.L.D. #01 (2010)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 38,
+    "cover": "/library/drv-1B5khPZCLjzY/cover.webp"
+  },
+  {
     "id": "drv-1oINQJ-kxy7d",
     "title": "S.H.I.E.L.D. #01 (2010) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2010)",
     "pages": 38,
     "cover": "/library/drv-1oINQJ-kxy7d/cover.webp"
+  },
+  {
+    "id": "drv-1b3WHwb26Xoj",
+    "title": "S.H.I.E.L.D. #02 (2010)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 25,
+    "cover": "/library/drv-1b3WHwb26Xoj/cover.webp"
   },
   {
     "id": "drv-1-vp1vdf63w8",
@@ -14,11 +28,25 @@
     "cover": "/library/drv-1-vp1vdf63w8/cover.webp"
   },
   {
+    "id": "drv-1ga_ehIdpUCK",
+    "title": "S.H.I.E.L.D. #03 (2010)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 26,
+    "cover": "/library/drv-1ga_ehIdpUCK/cover.webp"
+  },
+  {
     "id": "drv-1UKB-GrvNB44",
     "title": "S.H.I.E.L.D. #03 (2010) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2010)",
     "pages": 26,
     "cover": "/library/drv-1UKB-GrvNB44/cover.webp"
+  },
+  {
+    "id": "drv-1WS0CWr7PVOW",
+    "title": "S.H.I.E.L.D. #04 (2010)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 24,
+    "cover": "/library/drv-1WS0CWr7PVOW/cover.webp"
   },
   {
     "id": "drv-1DHgVpL3BEMN",
@@ -28,11 +56,25 @@
     "cover": "/library/drv-1DHgVpL3BEMN/cover.webp"
   },
   {
+    "id": "drv-1mJdtTVzcuwQ",
+    "title": "S.H.I.E.L.D. #05 (2011)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 22,
+    "cover": "/library/drv-1mJdtTVzcuwQ/cover.webp"
+  },
+  {
     "id": "drv-1A1sjcO8LWez",
     "title": "S.H.I.E.L.D. #05 (2011) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2010)",
     "pages": 22,
     "cover": "/library/drv-1A1sjcO8LWez/cover.webp"
+  },
+  {
+    "id": "drv-16wCyqTRUViF",
+    "title": "S.H.I.E.L.D. #06 (2011)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 25,
+    "cover": "/library/drv-16wCyqTRUViF/cover.webp"
   },
   {
     "id": "drv-1HOTdqCeC3oh",
@@ -42,11 +84,25 @@
     "cover": "/library/drv-1HOTdqCeC3oh/cover.webp"
   },
   {
+    "id": "drv-1BJsodgvf4Dl",
+    "title": "S.H.I.E.L.D. Infinita (2011)",
+    "folder": "S.H.I.E.L.D. (2010)",
+    "pages": 36,
+    "cover": "/library/drv-1BJsodgvf4Dl/cover.webp"
+  },
+  {
     "id": "drv-15MoI9OIv2c7",
     "title": "S.H.I.E.L.D. Infinita (2011) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2010)",
     "pages": 36,
     "cover": "/library/drv-15MoI9OIv2c7/cover.webp"
+  },
+  {
+    "id": "drv-1JA3llsAWKOm",
+    "title": "S.H.I.E.L.D. V2 #01 (2011)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 34,
+    "cover": "/library/drv-1JA3llsAWKOm/cover.webp"
   },
   {
     "id": "drv-1VGNzCvh9-Ui",
@@ -56,11 +112,25 @@
     "cover": "/library/drv-1VGNzCvh9-Ui/cover.webp"
   },
   {
+    "id": "drv-17st58kTbbAc",
+    "title": "S.H.I.E.L.D. v2 #02 (2011)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 23,
+    "cover": "/library/drv-17st58kTbbAc/cover.webp"
+  },
+  {
     "id": "drv-16zgHrfwdnlr",
     "title": "S.H.I.E.L.D. v2 #02 (2011) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2011)",
     "pages": 23,
     "cover": "/library/drv-16zgHrfwdnlr/cover.webp"
+  },
+  {
+    "id": "drv-1lDzmEns4QZy",
+    "title": "S.H.I.E.L.D. v2 #03 (2011)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 21,
+    "cover": "/library/drv-1lDzmEns4QZy/cover.webp"
   },
   {
     "id": "drv-15OYpCFzSZSB",
@@ -70,6 +140,13 @@
     "cover": "/library/drv-15OYpCFzSZSB/cover.webp"
   },
   {
+    "id": "drv-1c4PrdsWkTBR",
+    "title": "S.H.I.E.L.D. V2 #04 (2011)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 22,
+    "cover": "/library/drv-1c4PrdsWkTBR/cover.webp"
+  },
+  {
     "id": "drv-1Pe4FU7n_N7t",
     "title": "S.H.I.E.L.D. V2 #04 (2011) (MK-SQ)",
     "folder": "S.H.I.E.L.D. (2011)",
@@ -77,11 +154,25 @@
     "cover": "/library/drv-1Pe4FU7n_N7t/cover.webp"
   },
   {
+    "id": "drv-1osMuKMp7sGD",
+    "title": "S.H.I.E.L.D. V2 #05 (2018)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 15,
+    "cover": "/library/drv-1osMuKMp7sGD/cover.webp"
+  },
+  {
     "id": "drv-17Wo0mdY4DyV",
     "title": "S.H.I.E.L.D. V2 #05 (2018) (SóQuadrinhos).cbr",
     "folder": "S.H.I.E.L.D. (2011)",
     "pages": 15,
     "cover": "/library/drv-17Wo0mdY4DyV/cover.webp"
+  },
+  {
+    "id": "drv-1B-yrH3cH5XG",
+    "title": "S.H.I.E.L.D. V2 #06 (2018)",
+    "folder": "S.H.I.E.L.D. (2011)",
+    "pages": 22,
+    "cover": "/library/drv-1B-yrH3cH5XG/cover.webp"
   },
   {
     "id": "drv-1R89MmIFDbl7",
